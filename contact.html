@@ -48,21 +48,22 @@
                             <div class="col-md-7 d-flex align-items-stretch">
                                 <div class="contact-wrap w-100 p-md-5 p-4">
                                     <h3 class="mb-4">Request a Demo</h3>
-                                    <div id="form-message-warning" class="mb-4"></div>
-                                    <form method="POST" action="https://formspree.io/f/xgodveyl" id="contactForm" name="contactForm">
+                                    <form method="POST" action="https://formspree.io/f/xgodveyl" id="contactForm" name="contactForm" data-fz-form data-success="Thanks! We've received your request and will be in touch soon.">
                                         <input type="hidden" name="_next" value="https://zeofuse.com/contact.html">
                                         <input type="hidden" name="_subject" value="New Demo Request - Zeofuse">
+                                        <input type="hidden" name="form-type" value="demo-request">
+                                        <input type="text" name="_gotcha" class="fz-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
                                         <div class="row">
                                             <div class="col-md-12">
                                                 <div class="form-group">
                                                     <input type="text" class="form-control" name="name" id="name"
-                                                        placeholder="Name">
+                                                        placeholder="Name *" aria-label="Name" autocomplete="name" required>
                                                 </div>
                                             </div>
                                             <div class="col-md-12">
                                                 <div class="form-group">
                                                     <input type="email" class="form-control" name="email" id="email"
-                                                        placeholder="Email">
+                                                        placeholder="Email *" aria-label="Email" autocomplete="email" required>
                                                 </div>
                                             </div>
                                             <div class="col-md-12">
@@ -91,17 +92,17 @@
                                             <div class="col-md-12">
                                                 <div class="form-group">
                                                     <textarea name="message" class="form-control text-area" id="message"
-                                                        cols="30" rows="7" placeholder="Message"></textarea>
+                                                        cols="30" rows="7" placeholder="Message *" aria-label="Message" required></textarea>
                                                 </div>
                                             </div>
                                             <div class="col-md-12">
                                                 <div class="form-group">
                                                     <input type="submit" value="Send Message" class="btn-solid-lg">
-                                                    <div class="submitting"></div>
                                                 </div>
                                             </div>
                                         </div>
                                     </form>
+                                    <div class="fz-form-status" role="status" aria-live="polite"></div>
                                 </div>
                             </div>
                             <div class="col-md-5 d-flex align-items-stretch">

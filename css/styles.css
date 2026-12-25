@@ -2452,3 +2452,9 @@ html body .hide {
 }
 
 /* end of min-width 992px */
+/* === FORMS (newsletter + contact) === */
+.fz-hp { position: absolute !important; left: -9999px !important; }
+.fz-form-status { font-size: 0.86rem; line-height: 1.5; }
+.fz-form-status:not(:empty) { margin: 0 0 16px; }
+.fz-form-status.is-success { color: #2E9E5B; }
+.fz-form-status.is-error { color: #E5484D; }

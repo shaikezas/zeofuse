@@ -202,3 +202,48 @@ if (dropdownCheck) {
     dropdownCheck.addEventListener('mouseleave', toggleDropdown);
     dropdownCheck.addEventListener('mouseover', toggleDropdown);
 }
+
+/* === FORMS (Formspree: newsletter + contact) === */
+(function () {
+    // Without fetch the forms still work: they post to Formspree normally.
+    if (!window.fetch || !window.FormData) return;
+    var ERROR_TEXT = 'Sorry, something went wrong. Please try again or email info@zeofuse.com.';
+
+    document.querySelectorAll('form[data-fz-form]').forEach(function (form) {
+        var status = form.parentNode.querySelector('.fz-form-status');
+        var button = form.querySelector('[type="submit"]');
+
+        function show(text, state) {
+            status.textContent = text;
+            status.className = 'fz-form-status' + (state ? ' is-' + state : '');
+        }
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            if (button.disabled) return;
+            button.disabled = true;
+            show('Sending...');
+
+            fetch(form.action, {
+                method: 'POST',
+                body: new FormData(form),
+                headers: { 'Accept': 'application/json' }
+            }).then(function (res) {
+                if (res.ok) {
+                    form.reset();
+                    show(form.dataset.success, 'success');
+                } else if (res.status === 403) {
+                    // Formspree refuses background posts when reCAPTCHA is on;
+                    // a normal post lets the visitor complete it.
+                    HTMLFormElement.prototype.submit.call(form);
+                } else {
+                    show(ERROR_TEXT, 'error');
+                }
+            }).catch(function () {
+                show(ERROR_TEXT, 'error');
+            }).then(function () {
+                button.disabled = false;
+            });
+        });
+    });
+})();
