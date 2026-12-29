@@ -364,9 +364,10 @@ a:hover {
 }
 
 .navbar .logo-image img {
-	height: 44px;
+	height: 56px;
+	margin: -6px 0; /* keeps the navbar at its 44px-logo height */
 	width: auto;
-	max-width: 220px;
+	max-width: 240px;
 	object-fit: contain;
 }
 
